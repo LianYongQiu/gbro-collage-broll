@@ -85,3 +85,34 @@ gbro-collage-broll/
 
 **能换视频模型吗？**
 默认固定 `gemini-omni-flash-preview`，明确指定其他模型时才切换。
+
+
+## Configuration Reference
+
+```yaml
+repo:
+  # Server
+  port: 8080
+  context-path: /api
+
+  # Database
+  database:
+    url: jdbc:postgresql://localhost:5432/gbro-collage-broll
+    username: admin
+    password: ${DB_PASSWORD}
+    pool:
+      max-size: 20
+      min-idle: 5
+
+  # Cache
+  cache:
+    provider: redis  # or caffeine
+    ttl-seconds: 300
+    max-entries: 10000
+
+  # Features
+  features:
+    multi-tenant: true
+    audit-log: true
+    api-docs: true
+```
